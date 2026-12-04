@@ -21,7 +21,7 @@ pub open spec fn spec_allowed(
     amount > 0 && from < s.len() && to < s.len() && from != to && s[from as int].owner == caller
         && s[from as int].active && s[to as int].active && s[from as int].balance >= amount
         && s[from as int].daily_sent + amount <= limit && s[to as int].balance + amount
-        <= u64::MAX
+        <= MAX_BALANCE
 }
 
 /// The first failing condition, in precedence order.
@@ -49,7 +49,7 @@ pub open spec fn spec_first_error(
         Some(TransferError::InsufficientFunds)
     } else if s[from as int].daily_sent + amount > limit {
         Some(TransferError::DailyLimitExceeded)
-    } else if s[to as int].balance + amount > u64::MAX {
+    } else if s[to as int].balance + amount > MAX_BALANCE {
         Some(TransferError::Overflow)
     } else {
         None
@@ -127,7 +127,7 @@ pub fn decide_transfer(
     if (src.daily_sent as u128) + (amount as u128) > (daily_limit as u128) {
         return Err(TransferError::DailyLimitExceeded);
     }
-    if (dst.balance as u128) + (amount as u128) > (u64::MAX as u128) {
+    if (dst.balance as u128) + (amount as u128) > (MAX_BALANCE as u128) {
         return Err(TransferError::Overflow);
     }
     Ok(())
@@ -267,7 +267,7 @@ pub fn transfer(
 
 pub open spec fn spec_deposit_allowed(s: Seq<Account>, idx: usize, amount: u64) -> bool {
     amount > 0 && idx < s.len() && s[idx as int].active && s[idx as int].balance + amount
-        <= u64::MAX
+        <= MAX_BALANCE
 }
 
 pub open spec fn spec_deposit_error(s: Seq<Account>, idx: usize, amount: u64) -> Option<
@@ -279,7 +279,7 @@ pub open spec fn spec_deposit_error(s: Seq<Account>, idx: usize, amount: u64) ->
         Some(TransferError::AccountNotFound)
     } else if !s[idx as int].active {
         Some(TransferError::DestinationFrozen)
-    } else if s[idx as int].balance + amount > u64::MAX {
+    } else if s[idx as int].balance + amount > MAX_BALANCE {
         Some(TransferError::Overflow)
     } else {
         None
@@ -319,7 +319,7 @@ pub fn deposit(bank: &mut Bank, idx: usize, amount: u64) -> (r: Result<(), Trans
     if !acct.active {
         return Err(TransferError::DestinationFrozen);
     }
-    if (acct.balance as u128) + (amount as u128) > (u64::MAX as u128) {
+    if (acct.balance as u128) + (amount as u128) > (MAX_BALANCE as u128) {
         return Err(TransferError::Overflow);
     }
     let new_acct = Account {

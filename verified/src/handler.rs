@@ -10,13 +10,13 @@ use vstd::prelude::*;
 verus! {
 
 /// Failure of the (trusted) durable store.
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum StoreError {
     Unavailable,
 }
 
 /// Why a request was not applied.
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum HandlerError {
     Unauthenticated,
     Rejected(TransferError),
@@ -43,17 +43,18 @@ pub trait Env {
     ;
 
     /// TCB-3 (id generation): returns an id not used by any committed entry.
-    fn next_entry_id(&mut self) -> (id: u64)
+    fn next_entry_id(&mut self) -> (r: Result<u64, StoreError>)
         ensures
             final(self).committed() == old(self).committed(),
-            forall|k: int|
-                0 <= k < final(self).committed().ledger.len() ==> final(self).committed().ledger[k].entry_id != id,
+            r is Ok ==> forall|k: int|
+                0 <= k < final(self).committed().ledger.len() ==> final(self).committed().ledger[k].entry_id
+                    != r->Ok_0,
     ;
 
     /// TCB-4a (store load): returns exactly the committed state.
-    fn load(&mut self) -> (b: Bank)
+    fn load(&mut self) -> (r: Result<Bank, StoreError>)
         ensures
-            b@ == final(self).committed(),
+            r is Ok ==> r->Ok_0@ == final(self).committed(),
             final(self).committed() == old(self).committed(),
     ;
 
@@ -113,8 +114,18 @@ pub fn handle_transfer<E: Env>(
         },
     };
     let ghost su = env.session_user(token@);
-    let mut bank = env.load();
-    let entry_id = env.next_entry_id();
+    let mut bank = match env.load() {
+        Ok(b) => b,
+        Err(_) => {
+            return Err(HandlerError::Storage);
+        },
+    };
+    let entry_id = match env.next_entry_id() {
+        Ok(id) => id,
+        Err(_) => {
+            return Err(HandlerError::Storage);
+        },
+    };
     let timestamp = env.now();
     let from = match find_account(&bank.accounts, from_id) {
         Some(i) => i,

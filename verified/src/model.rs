@@ -3,8 +3,12 @@ use vstd::prelude::*;
 
 verus! {
 
+/// Largest balance an account may hold. Equal to the largest value the trusted
+/// store can represent (SQLite INTEGER is a signed 64-bit integer).
+pub const MAX_BALANCE: u64 = 0x7FFF_FFFF_FFFF_FFFF;
+
 /// A bank account. Balances and limits are integer cents.
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Account {
     pub id: u64,
     pub owner: u64,
@@ -14,7 +18,7 @@ pub struct Account {
 }
 
 /// One immutable line of the ledger.
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct LedgerEntry {
     pub entry_id: u64,
     pub from_id: u64,
@@ -25,7 +29,7 @@ pub struct LedgerEntry {
 
 /// Why a monetary operation was refused. The order of the variants is the
 /// precedence used by `spec_first_error`.
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TransferError {
     ZeroAmount,
     AccountNotFound,
@@ -39,6 +43,7 @@ pub enum TransferError {
 }
 
 /// The whole bank state handled by the verified core.
+#[derive(Debug)]
 pub struct Bank {
     pub accounts: Vec<Account>,
     pub ledger: Vec<LedgerEntry>,
