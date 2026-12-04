@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Shared environment for the PDD scripts: locates Verus, Python and the repo root.
 set -euo pipefail
+export PYTHONUTF8=1
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 if ! command -v verus >/dev/null 2>&1 && ! command -v verus.exe >/dev/null 2>&1; then

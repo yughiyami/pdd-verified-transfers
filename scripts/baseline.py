@@ -18,7 +18,7 @@ TAG = re.compile(r"//\s*\[([A-Z]+\d+)\]")
 
 
 def read(p):
-    with open(p, newline="") as f:
+    with open(p, newline="", encoding="utf-8") as f:
         return f.read().replace("\r\n", "\n")
 
 
