@@ -100,9 +100,9 @@ Fuente: `results/summary.json` (generado por `scripts/pdd_stats.py summary` a pa
 | Lemas / funciones `spec` / funciones `exec` con contrato | 3 / 7 / 6 |
 | Piezas confiables (tarjetas TCB) | 6 (SQLite, sesiones, reloj, ids, HTTP/JSON, mapeo de errores) |
 | Requisitos | 18: **14 verificados formalmente**, **4 probados empíricamente** |
-| Líneas: núcleo verificado / base confiable / glue / frontend / pruebas | 600 / 307 / 292 / 612 / 1156 (total 4351 con herramientas y línea base) |
-| Tiempo de verificación (Verus directo, 10 ejecuciones) | total reportado por Verus 1.22 s ± 0.09 (solo verificación 0.86 s); reloj de pared 1.68 s ± 0.18 |
-| Tiempo con `cargo verus focus` (3 ejecuciones) | 26.4 s ± 0.25 (incluye compilación de cargo) |
+| Líneas: núcleo verificado / base confiable / glue / frontend / pruebas | 600 / 307 / 292 / 612 / 1156 (total 4359 con herramientas y línea base) |
+| Tiempo de verificación (Verus directo, 10 ejecuciones) | total reportado por Verus 1.31 s ± 0.09 (solo verificación 0.92 s); reloj de pared 1.73 s ± 0.26 |
+| Tiempo con `cargo verus focus` (3 ejecuciones) | 24.4 s ± 1.8 (incluye compilación de cargo) |
 | Mutación | **57/57** mutantes rechazados por Verus; 38/38 cláusulas etiquetadas violadas al menos una vez |
 | Pruebas | 60 pasan, 0 fallan (20 unitarias de piezas confiables, 17 HTTP, 7 de ejemplos del núcleo, 10 de la línea base, 4 del frontend, 2 de propiedades) |
 | Casos de proptest ejecutados | 12 000 (10 000 sobre el núcleo + 2 000 sobre la tubería completa con SQLite) |

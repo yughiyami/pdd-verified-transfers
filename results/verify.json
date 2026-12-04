@@ -3,15 +3,15 @@
   "cargo_verus_focus": {
     "verified": 23,
     "errors": 0,
-    "wall_seconds": 24.9
+    "wall_seconds": 27.08
   },
   "direct": {
     "verified_items": 23,
     "errors": 0,
-    "total_ms": 1198,
-    "verification_ms": 849,
-    "smt_run_ms": 98,
-    "wall_seconds": 2.036
+    "total_ms": 1368,
+    "verification_ms": 960,
+    "smt_run_ms": 147,
+    "wall_seconds": 2.328
   },
   "functions": [
     {
@@ -41,7 +41,7 @@
     {
       "function": "handler::handle_transfer",
       "mode": "exec",
-      "ms": 27,
+      "ms": 39,
       "success": true
     },
     {
@@ -95,55 +95,55 @@
     {
       "function": "model::lemma_total_conserved_by_transfer",
       "mode": "proof",
-      "ms": 4,
+      "ms": 6,
       "success": true
     },
     {
       "function": "model::lemma_total_update",
       "mode": "proof",
-      "ms": 10,
+      "ms": 12,
       "success": true
     },
     {
       "function": "model::total",
       "mode": "spec",
-      "ms": 1,
+      "ms": 2,
       "success": true
     },
     {
       "function": "ops::decide_transfer",
       "mode": "exec",
-      "ms": 12,
+      "ms": 20,
       "success": true
     },
     {
       "function": "ops::deposit",
       "mode": "exec",
-      "ms": 7,
+      "ms": 15,
       "success": true
     },
     {
       "function": "ops::find_account",
       "mode": "exec",
-      "ms": 4,
+      "ms": 11,
       "success": true
     },
     {
       "function": "ops::lemma_allowed_iff_no_error",
       "mode": "proof",
-      "ms": 2,
+      "ms": 4,
       "success": true
     },
     {
       "function": "ops::transfer",
       "mode": "exec",
-      "ms": 19,
+      "ms": 21,
       "success": true
     },
     {
       "function": "ops::withdraw",
       "mode": "exec",
-      "ms": 7,
+      "ms": 12,
       "success": true
     }
   ],
@@ -151,5 +151,11 @@
     "exec": 17,
     "proof": 3,
     "spec": 2
-  }
+  },
+  "by_mode_user_written": {
+    "exec": 6,
+    "proof": 3,
+    "spec": 2
+  },
+  "derived_boilerplate_items": 11
 }

@@ -1,0 +1,53 @@
+{
+  "verus_version": "0.2026.11.29.f823b28",
+  "runs": 10,
+  "direct_verus_wall_seconds": {
+    "mean": 1.731,
+    "stdev": 0.2618,
+    "min": 1.5576,
+    "max": 2.4513
+  },
+  "verus_reported_total_seconds": {
+    "mean": 1.3147,
+    "stdev": 0.086,
+    "min": 1.214,
+    "max": 1.486
+  },
+  "verus_reported_verification_seconds": {
+    "mean": 0.9155,
+    "stdev": 0.0398,
+    "min": 0.86,
+    "max": 0.973
+  },
+  "verus_reported_smt_run_seconds": {
+    "mean": 0.11,
+    "stdev": 0.0128,
+    "min": 0.095,
+    "max": 0.133
+  },
+  "samples_wall_seconds": [
+    2.451,
+    1.767,
+    1.698,
+    1.558,
+    1.599,
+    1.588,
+    1.621,
+    1.717,
+    1.7,
+    1.611
+  ],
+  "cargo_verus_focus": {
+    "runs": 3,
+    "mean": 24.3829,
+    "stdev": 1.8424,
+    "min": 23.2313,
+    "max": 26.5079,
+    "samples_seconds": [
+      23.41,
+      23.23,
+      26.51
+    ]
+  },
+  "note": "direct = verus on verified/src/lib.rs with the bundled vstd; cargo_verus_focus = official integration (includes cargo overhead, source touched before every run)."
+}

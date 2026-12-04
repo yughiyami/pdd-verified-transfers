@@ -34,7 +34,7 @@
       "title": "Silent wrap-around when crediting the destination",
       "caught_by_example_tests": false,
       "caught_by_property_tests": true,
-      "property_first_violating_case": 3,
+      "property_first_violating_case": 5,
       "properties_violated": [
         "P1-decision-matches-oracle"
       ],
@@ -110,7 +110,7 @@
       "title": "Frozen destination account is never checked",
       "caught_by_example_tests": false,
       "caught_by_property_tests": true,
-      "property_first_violating_case": 2,
+      "property_first_violating_case": 1,
       "properties_violated": [
         "P1-decision-matches-oracle"
       ],
@@ -126,7 +126,7 @@
       "title": "Daily counter is never updated (limit can be bypassed by repetition)",
       "caught_by_example_tests": false,
       "caught_by_property_tests": true,
-      "property_first_violating_case": 4,
+      "property_first_violating_case": 2,
       "properties_violated": [
         "P5-daily-counter-grows-by-amount"
       ],
@@ -180,10 +180,10 @@
         "first_panic_case": null,
         "first_violating_case": {
           "P1-decision-matches-oracle": 1,
-          "P2-error-leaves-state-unchanged": 2,
-          "P3-total-money-conserved": 3,
-          "P4-balances-move-by-amount": 3,
-          "P5-daily-counter-grows-by-amount": 2
+          "P2-error-leaves-state-unchanged": 1,
+          "P3-total-money-conserved": 1,
+          "P4-balances-move-by-amount": 1,
+          "P5-daily-counter-grows-by-amount": 1
         },
         "properties_checked": [
           "P1-decision-matches-oracle",
@@ -195,11 +195,11 @@
           "P7-other-accounts-unchanged"
         ],
         "violated_cases": {
-          "P1-decision-matches-oracle": 9158,
-          "P2-error-leaves-state-unchanged": 6423,
-          "P3-total-money-conserved": 3898,
-          "P4-balances-move-by-amount": 3898,
-          "P5-daily-counter-grows-by-amount": 7259
+          "P1-decision-matches-oracle": 9219,
+          "P2-error-leaves-state-unchanged": 6478,
+          "P3-total-money-conserved": 3985,
+          "P4-balances-move-by-amount": 3985,
+          "P5-daily-counter-grows-by-amount": 7309
         },
         "detected": true
       }
@@ -258,7 +258,7 @@
         "cases_with_panic": 0,
         "first_panic_case": null,
         "first_violating_case": {
-          "P1-decision-matches-oracle": 3
+          "P1-decision-matches-oracle": 5
         },
         "properties_checked": [
           "P1-decision-matches-oracle",
@@ -270,7 +270,7 @@
           "P7-other-accounts-unchanged"
         ],
         "violated_cases": {
-          "P1-decision-matches-oracle": 2202
+          "P1-decision-matches-oracle": 2262
         },
         "detected": true
       }
@@ -301,9 +301,9 @@
         "first_panic_case": null,
         "first_violating_case": {
           "P1-decision-matches-oracle": 1,
-          "P3-total-money-conserved": 1,
-          "P4-balances-move-by-amount": 1,
-          "P5-daily-counter-grows-by-amount": 1
+          "P3-total-money-conserved": 3,
+          "P4-balances-move-by-amount": 3,
+          "P5-daily-counter-grows-by-amount": 3
         },
         "properties_checked": [
           "P1-decision-matches-oracle",
@@ -315,10 +315,10 @@
           "P7-other-accounts-unchanged"
         ],
         "violated_cases": {
-          "P1-decision-matches-oracle": 8767,
-          "P3-total-money-conserved": 3566,
-          "P4-balances-move-by-amount": 3566,
-          "P5-daily-counter-grows-by-amount": 3566
+          "P1-decision-matches-oracle": 8805,
+          "P3-total-money-conserved": 3555,
+          "P4-balances-move-by-amount": 3555,
+          "P5-daily-counter-grows-by-amount": 3555
         },
         "detected": true
       }
@@ -346,8 +346,8 @@
         "cases_with_panic": 0,
         "first_panic_case": null,
         "first_violating_case": {
-          "P1-decision-matches-oracle": 2,
-          "P2-error-leaves-state-unchanged": 1
+          "P1-decision-matches-oracle": 1,
+          "P2-error-leaves-state-unchanged": 2
         },
         "properties_checked": [
           "P1-decision-matches-oracle",
@@ -359,8 +359,8 @@
           "P7-other-accounts-unchanged"
         ],
         "violated_cases": {
-          "P1-decision-matches-oracle": 1956,
-          "P2-error-leaves-state-unchanged": 3980
+          "P1-decision-matches-oracle": 2016,
+          "P2-error-leaves-state-unchanged": 4004
         },
         "detected": true
       }
@@ -398,7 +398,7 @@
           "P7-other-accounts-unchanged"
         ],
         "violated_cases": {
-          "P1-decision-matches-oracle": 1164
+          "P1-decision-matches-oracle": 1166
         },
         "detected": true
       }
@@ -424,7 +424,7 @@
         "cases_with_panic": 0,
         "first_panic_case": null,
         "first_violating_case": {
-          "P1-decision-matches-oracle": 2
+          "P1-decision-matches-oracle": 1
         },
         "properties_checked": [
           "P1-decision-matches-oracle",
@@ -436,7 +436,7 @@
           "P7-other-accounts-unchanged"
         ],
         "violated_cases": {
-          "P1-decision-matches-oracle": 3475
+          "P1-decision-matches-oracle": 3565
         },
         "detected": true
       }
@@ -461,7 +461,7 @@
         "cases_with_panic": 0,
         "first_panic_case": null,
         "first_violating_case": {
-          "P5-daily-counter-grows-by-amount": 4
+          "P5-daily-counter-grows-by-amount": 2
         },
         "properties_checked": [
           "P1-decision-matches-oracle",
@@ -473,7 +473,7 @@
           "P7-other-accounts-unchanged"
         ],
         "violated_cases": {
-          "P5-daily-counter-grows-by-amount": 5535
+          "P5-daily-counter-grows-by-amount": 5491
         },
         "detected": true
       }

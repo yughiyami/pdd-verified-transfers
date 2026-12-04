@@ -412,7 +412,7 @@
     {
       "id": "M01",
       "status": "killed",
-      "seconds": 2.08,
+      "seconds": 1.66,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -431,7 +431,7 @@
     {
       "id": "M02",
       "status": "killed",
-      "seconds": 2.02,
+      "seconds": 1.66,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -450,7 +450,7 @@
     {
       "id": "M03",
       "status": "killed",
-      "seconds": 2.2,
+      "seconds": 1.77,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -470,7 +470,7 @@
     {
       "id": "M04",
       "status": "killed",
-      "seconds": 2.06,
+      "seconds": 1.79,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -489,7 +489,7 @@
     {
       "id": "M05",
       "status": "killed",
-      "seconds": 2.11,
+      "seconds": 1.65,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -508,7 +508,7 @@
     {
       "id": "M06",
       "status": "killed",
-      "seconds": 1.98,
+      "seconds": 1.59,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -526,7 +526,7 @@
     {
       "id": "M07",
       "status": "killed",
-      "seconds": 1.81,
+      "seconds": 1.59,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -545,7 +545,7 @@
     {
       "id": "M08",
       "status": "killed",
-      "seconds": 2.14,
+      "seconds": 1.86,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -564,7 +564,7 @@
     {
       "id": "M09",
       "status": "killed",
-      "seconds": 1.9,
+      "seconds": 1.7,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -582,7 +582,7 @@
     {
       "id": "M10",
       "status": "killed",
-      "seconds": 2.01,
+      "seconds": 1.71,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -600,7 +600,7 @@
     {
       "id": "M11",
       "status": "killed",
-      "seconds": 2.1,
+      "seconds": 1.79,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied",
@@ -621,7 +621,7 @@
     {
       "id": "M12",
       "status": "killed",
-      "seconds": 1.86,
+      "seconds": 1.67,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -639,7 +639,7 @@
     {
       "id": "M13",
       "status": "killed",
-      "seconds": 1.74,
+      "seconds": 1.66,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -656,7 +656,7 @@
     {
       "id": "M14",
       "status": "killed",
-      "seconds": 2.04,
+      "seconds": 1.8,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -673,7 +673,7 @@
     {
       "id": "M15",
       "status": "killed",
-      "seconds": 1.99,
+      "seconds": 1.74,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -690,7 +690,7 @@
     {
       "id": "M16",
       "status": "killed",
-      "seconds": 2.39,
+      "seconds": 1.74,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -709,7 +709,7 @@
     {
       "id": "M17",
       "status": "killed",
-      "seconds": 2.05,
+      "seconds": 1.68,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied",
@@ -728,7 +728,7 @@
     {
       "id": "M18",
       "status": "killed",
-      "seconds": 2.01,
+      "seconds": 1.68,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied",
@@ -747,7 +747,7 @@
     {
       "id": "M19",
       "status": "killed",
-      "seconds": 1.95,
+      "seconds": 1.55,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -764,7 +764,7 @@
     {
       "id": "M20",
       "status": "killed",
-      "seconds": 2.0,
+      "seconds": 1.61,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -781,7 +781,7 @@
     {
       "id": "M21",
       "status": "killed",
-      "seconds": 2.01,
+      "seconds": 1.61,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -798,7 +798,7 @@
     {
       "id": "M22",
       "status": "killed",
-      "seconds": 1.87,
+      "seconds": 1.59,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -815,7 +815,7 @@
     {
       "id": "M23",
       "status": "killed",
-      "seconds": 2.09,
+      "seconds": 1.7,
       "errors": 1,
       "error_kinds": [
         "possible arithmetic underflow/overflow",
@@ -834,7 +834,7 @@
     {
       "id": "M24",
       "status": "killed",
-      "seconds": 2.01,
+      "seconds": 1.65,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied",
@@ -853,7 +853,7 @@
     {
       "id": "M25",
       "status": "killed",
-      "seconds": 2.52,
+      "seconds": 1.84,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -873,7 +873,7 @@
     {
       "id": "M26",
       "status": "killed",
-      "seconds": 2.45,
+      "seconds": 1.68,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -890,7 +890,7 @@
     {
       "id": "M27",
       "status": "killed",
-      "seconds": 2.5,
+      "seconds": 1.69,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -907,7 +907,7 @@
     {
       "id": "M28",
       "status": "killed",
-      "seconds": 2.07,
+      "seconds": 1.57,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -924,7 +924,7 @@
     {
       "id": "M29",
       "status": "killed",
-      "seconds": 2.09,
+      "seconds": 1.69,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -941,7 +941,7 @@
     {
       "id": "M30",
       "status": "killed",
-      "seconds": 2.07,
+      "seconds": 1.7,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -958,7 +958,7 @@
     {
       "id": "M31",
       "status": "killed",
-      "seconds": 1.84,
+      "seconds": 1.66,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -976,7 +976,7 @@
     {
       "id": "M32",
       "status": "killed",
-      "seconds": 1.73,
+      "seconds": 1.53,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -993,7 +993,7 @@
     {
       "id": "M33",
       "status": "killed",
-      "seconds": 1.85,
+      "seconds": 1.55,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1010,7 +1010,7 @@
     {
       "id": "M34",
       "status": "killed",
-      "seconds": 1.75,
+      "seconds": 1.55,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1027,7 +1027,7 @@
     {
       "id": "M35",
       "status": "killed",
-      "seconds": 1.73,
+      "seconds": 1.63,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1046,7 +1046,7 @@
     {
       "id": "M36",
       "status": "killed",
-      "seconds": 1.75,
+      "seconds": 1.71,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1065,7 +1065,7 @@
     {
       "id": "M37",
       "status": "killed",
-      "seconds": 1.74,
+      "seconds": 1.72,
       "errors": 1,
       "error_kinds": [
         "possible arithmetic underflow/overflow",
@@ -1101,7 +1101,7 @@
     {
       "id": "M39",
       "status": "killed",
-      "seconds": 1.77,
+      "seconds": 1.79,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1119,7 +1119,7 @@
     {
       "id": "M40",
       "status": "killed",
-      "seconds": 1.79,
+      "seconds": 1.74,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1136,7 +1136,7 @@
     {
       "id": "M41",
       "status": "killed",
-      "seconds": 1.73,
+      "seconds": 1.75,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1153,7 +1153,7 @@
     {
       "id": "M42",
       "status": "killed",
-      "seconds": 1.77,
+      "seconds": 1.75,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1170,7 +1170,7 @@
     {
       "id": "M43",
       "status": "killed",
-      "seconds": 2.07,
+      "seconds": 1.78,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1189,7 +1189,7 @@
     {
       "id": "M44",
       "status": "killed",
-      "seconds": 2.02,
+      "seconds": 1.75,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1208,7 +1208,7 @@
     {
       "id": "M45",
       "status": "killed",
-      "seconds": 2.21,
+      "seconds": 1.71,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1225,7 +1225,7 @@
     {
       "id": "M46",
       "status": "killed",
-      "seconds": 3.05,
+      "seconds": 1.75,
       "errors": 2,
       "error_kinds": [
         "possible arithmetic underflow/overflow",
@@ -1243,7 +1243,7 @@
     {
       "id": "M47",
       "status": "killed",
-      "seconds": 2.89,
+      "seconds": 1.84,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1260,7 +1260,7 @@
     {
       "id": "M48",
       "status": "killed",
-      "seconds": 3.29,
+      "seconds": 2.09,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1279,7 +1279,7 @@
     {
       "id": "M49",
       "status": "killed",
-      "seconds": 2.05,
+      "seconds": 1.91,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1296,7 +1296,7 @@
     {
       "id": "M50",
       "status": "killed",
-      "seconds": 2.15,
+      "seconds": 1.91,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1315,7 +1315,7 @@
     {
       "id": "M51",
       "status": "killed",
-      "seconds": 2.41,
+      "seconds": 1.86,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1334,7 +1334,7 @@
     {
       "id": "M52",
       "status": "killed",
-      "seconds": 2.83,
+      "seconds": 1.82,
       "errors": 1,
       "error_kinds": [
         "assertion failed"
@@ -1349,7 +1349,7 @@
     {
       "id": "M53",
       "status": "killed",
-      "seconds": 2.75,
+      "seconds": 1.83,
       "errors": 1,
       "error_kinds": [
         "assertion failed"
@@ -1365,7 +1365,7 @@
     {
       "id": "M54",
       "status": "killed",
-      "seconds": 2.78,
+      "seconds": 1.98,
       "errors": 1,
       "error_kinds": [
         "possible arithmetic underflow/overflow",
@@ -1384,7 +1384,7 @@
     {
       "id": "M56",
       "status": "killed",
-      "seconds": 3.9,
+      "seconds": 3.02,
       "errors": 1,
       "error_kinds": [
         "possible arithmetic underflow/overflow",
@@ -1409,7 +1409,7 @@
     {
       "id": "M55",
       "status": "killed",
-      "seconds": 2.48,
+      "seconds": 1.76,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"
@@ -1426,7 +1426,7 @@
     {
       "id": "M57",
       "status": "killed",
-      "seconds": 2.52,
+      "seconds": 1.92,
       "errors": 1,
       "error_kinds": [
         "postcondition not satisfied"

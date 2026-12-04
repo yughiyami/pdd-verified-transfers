@@ -65,5 +65,38 @@ Los 5 métodos del trait `Env` (`authenticate`, `now`, `next_entry_id`, `load`, 
 ## Estado de las pruebas de cada tarjeta (generado)
 
 <!-- GENERATED:trust-cards:BEGIN -->
-(se genera con `scripts/run-all.sh`)
+| Tarjeta | Pieza | Prueba Given/When/Then | Plan | Resultado real |
+|---|---|---|---|---|
+| TC-STORE | SQLite load/persist (transacción atómica) | `given_committed_state_when_load_then_returns_exactly_it` | planned | **passed** |
+| TC-STORE | SQLite load/persist (transacción atómica) | `given_failure_midway_when_persist_then_nothing_is_committed` | planned | **passed** |
+| TC-STORE | SQLite load/persist (transacción atómica) | `given_modified_bank_when_persist_then_load_returns_the_same_bank` | planned | **passed** |
+| TC-STORE | SQLite load/persist (transacción atómica) | `given_unknown_account_when_persist_then_error_and_rollback` | planned | **passed** |
+| TC-AUTH | Autenticación y sesiones | `given_closed_schema_when_lookup_then_fails_closed` | planned | **passed** |
+| TC-AUTH | Autenticación y sesiones | `given_expired_session_when_transfer_then_401` | planned | **passed** |
+| TC-AUTH | Autenticación y sesiones | `given_expired_token_when_lookup_then_none` | planned | **passed** |
+| TC-AUTH | Autenticación y sesiones | `given_issued_token_when_lookup_then_returns_its_user` | planned | **passed** |
+| TC-AUTH | Autenticación y sesiones | `given_logged_out_token_when_lookup_then_none` | planned | **passed** |
+| TC-AUTH | Autenticación y sesiones | `given_unknown_token_when_lookup_then_none` | planned | **passed** |
+| TC-AUTH | Autenticación y sesiones | `given_valid_credentials_when_verify_then_returns_user` | planned | **passed** |
+| TC-AUTH | Autenticación y sesiones | `given_wrong_password_when_verify_then_none` | planned | **passed** |
+| TC-CLOCK | Reloj y ventana diaria | `given_empty_ledger_when_next_id_then_returns_one` | planned | **passed** |
+| TC-CLOCK | Reloj y ventana diaria | `given_fixed_clock_when_advanced_past_midnight_then_day_increments` | planned | **passed** |
+| TC-CLOCK | Reloj y ventana diaria | `given_ledger_with_entries_when_next_id_then_id_is_unused` | planned | **passed** |
+| TC-CLOCK | Reloj y ventana diaria | `given_new_day_when_rollover_then_daily_counters_reset` | planned | **passed** |
+| TC-CLOCK | Reloj y ventana diaria | `given_system_clock_when_read_twice_then_time_does_not_go_backwards` | planned | **passed** |
+| TC-IDGEN | Generación de ids de asiento | `given_empty_ledger_when_next_id_then_returns_one` | planned | **passed** |
+| TC-IDGEN | Generación de ids de asiento | `given_fixed_clock_when_advanced_past_midnight_then_day_increments` | planned | **passed** |
+| TC-IDGEN | Generación de ids de asiento | `given_ledger_with_entries_when_next_id_then_id_is_unused` | planned | **passed** |
+| TC-IDGEN | Generación de ids de asiento | `given_new_day_when_rollover_then_daily_counters_reset` | planned | **passed** |
+| TC-IDGEN | Generación de ids de asiento | `given_system_clock_when_read_twice_then_time_does_not_go_backwards` | planned | **passed** |
+| TC-HTTP | Mapeo HTTP/JSON | `given_every_error_variant_when_mapped_then_codes_are_distinct` | planned | **passed** |
+| TC-HTTP | Mapeo HTTP/JSON | `given_every_error_variant_when_mapped_then_status_is_a_client_or_server_error` | planned | **passed** |
+| TC-HTTP | Mapeo HTTP/JSON | `given_malformed_body_when_transfer_then_400` | planned | **passed** |
+| TC-HTTP | Mapeo HTTP/JSON | `given_negative_float_string_or_extra_field_when_parsed_then_rejected` | planned | **passed** |
+| TC-HTTP | Mapeo HTTP/JSON | `given_wellformed_json_when_parsed_then_numbers_are_preserved` | planned | **passed** |
+| TC-ERRMAP | Mapeo de errores | `given_every_error_variant_when_mapped_then_codes_are_distinct` | planned | **passed** |
+| TC-ERRMAP | Mapeo de errores | `given_every_error_variant_when_mapped_then_status_is_a_client_or_server_error` | planned | **passed** |
+| TC-ERRMAP | Mapeo de errores | `given_malformed_body_when_transfer_then_400` | planned | **passed** |
+| TC-ERRMAP | Mapeo de errores | `given_negative_float_string_or_extra_field_when_parsed_then_rejected` | planned | **passed** |
+| TC-ERRMAP | Mapeo de errores | `given_wellformed_json_when_parsed_then_numbers_are_preserved` | planned | **passed** |
 <!-- GENERATED:trust-cards:END -->

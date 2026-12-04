@@ -18,12 +18,12 @@ Comparación entre la implementación **ingenua v0** (la que escribiría alguien
 
 | Bug | Descripción | Pruebas de ejemplo | Pruebas de propiedades (10 000 casos) | Verus | Cláusulas violadas / obligación |
 |---|---|---|---|---|---|
-| B1 | Silent wrap-around when crediting the destination | no | SÍ (caso 1) | SÍ | T01, T08, precondition not satisfied |
+| B1 | Silent wrap-around when crediting the destination | no | SÍ (caso 5) | SÍ | T01, T08, precondition not satisfied |
 | B2 | Self-transfer creates money (read-compute-write on the same account) | no | SÍ (caso 1) | SÍ | T01, T02, T07, T09, precondition not satisfied |
-| B3 | Daily-limit error is detected AFTER the source was already debited (no rollback) | no | SÍ (caso 4) | SÍ | T02, T04, possible arithmetic underflow/overflow |
-| B4 | Daily limit off by one (a transfer reaching exactly the limit is rejected) | no | SÍ (caso 2) | SÍ | T01, T02 |
-| B5 | Frozen destination account is never checked | no | SÍ (caso 2) | SÍ | T01, T02 |
-| B6 | Daily counter is never updated (limit can be bypassed by repetition) | no | SÍ (caso 1) | SÍ | T09 |
+| B3 | Daily-limit error is detected AFTER the source was already debited (no rollback) | no | SÍ (caso 1) | SÍ | T02, T04, possible arithmetic underflow/overflow |
+| B4 | Daily limit off by one (a transfer reaching exactly the limit is rejected) | no | SÍ (caso 4) | SÍ | T01, T02 |
+| B5 | Frozen destination account is never checked | no | SÍ (caso 1) | SÍ | T01, T02 |
+| B6 | Daily counter is never updated (limit can be bypassed by repetition) | no | SÍ (caso 2) | SÍ | T09 |
 | B7 | Unchecked addition daily_sent + amount can overflow (panic in debug, wrap in release) | no | no | SÍ | possible arithmetic underflow/overflow |
 
 **Totales:** pruebas de ejemplo 0/7, propiedades 6/7, Verus 7/7.

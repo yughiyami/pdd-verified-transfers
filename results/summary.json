@@ -1,0 +1,206 @@
+{
+  "generated_at": "2026-12-04T06:42:17Z",
+  "verus_version": "0.2026.11.29.f823b28",
+  "specification": {
+    "ensures_clauses_proved": 42,
+    "requires_clauses_proved": 6,
+    "ensures_clauses_assumed_in_trusted_env_contract": 7,
+    "requires_clauses_assumed": 0,
+    "lemmas": 3,
+    "spec_functions": 7,
+    "exec_functions_with_contracts": 6
+  },
+  "verification": {
+    "verus_reported_verified_items": 23,
+    "verified_functions_in_crate_by_mode": {
+      "exec": 17,
+      "proof": 3,
+      "spec": 2
+    },
+    "user_written_by_mode": {
+      "exec": 6,
+      "proof": 3,
+      "spec": 2
+    },
+    "derived_boilerplate_items": 11,
+    "errors": 0,
+    "cargo_verus_focus": {
+      "verified": 23,
+      "errors": 0,
+      "wall_seconds": 27.08
+    }
+  },
+  "trusted": {
+    "trust_cards": 6,
+    "env_contract_methods": 5,
+    "cards": [
+      "TC-STORE",
+      "TC-AUTH",
+      "TC-CLOCK",
+      "TC-IDGEN",
+      "TC-HTTP",
+      "TC-ERRMAP"
+    ]
+  },
+  "loc": {
+    "components": {
+      "verified_core": {
+        "loc": 600,
+        "breakdown_heuristic": {
+          "spec": 237,
+          "proof": 78,
+          "exec": 210,
+          "types": 60
+        },
+        "role": "proved by Verus (spec+proof+exec)"
+      },
+      "trusted_shell_tcb": {
+        "loc": 307,
+        "role": "assumed by Verus, covered by tests (trust cards)"
+      },
+      "untrusted_glue_backend": {
+        "loc": 292,
+        "role": "routes/main/seed: no money logic"
+      },
+      "frontend": {
+        "loc": 612,
+        "role": "vanilla HTML/CSS/JS"
+      },
+      "tests": {
+        "loc": 1156,
+        "role": "unit + integration + property tests"
+      },
+      "baseline_naive": {
+        "loc": 115,
+        "role": "naive v0, evaluation only"
+      },
+      "tooling_ci": {
+        "loc": 1277,
+        "role": "scripts and workflows"
+      }
+    },
+    "total": 4359,
+    "verified_share_of_backend_code_pct": 50.0,
+    "method": "non-blank, non-comment lines; trusted-shell inline tests counted under tests"
+  },
+  "verification_time": {
+    "runs": 10,
+    "direct_verus_wall_seconds": {
+      "mean": 1.731,
+      "stdev": 0.2618,
+      "min": 1.5576,
+      "max": 2.4513
+    },
+    "verus_reported_total_seconds": {
+      "mean": 1.3147,
+      "stdev": 0.086,
+      "min": 1.214,
+      "max": 1.486
+    },
+    "verus_reported_verification_seconds": {
+      "mean": 0.9155,
+      "stdev": 0.0398,
+      "min": 0.86,
+      "max": 0.973
+    },
+    "cargo_verus_focus": {
+      "runs": 3,
+      "mean": 24.3829,
+      "stdev": 1.8424,
+      "min": 23.2313,
+      "max": 26.5079,
+      "samples_seconds": [
+        23.41,
+        23.23,
+        26.51
+      ]
+    }
+  },
+  "mutation": {
+    "mutants_total": 57,
+    "killed": 57,
+    "survived": 0,
+    "invalid": 0,
+    "mutation_score": 1.0,
+    "clauses_total": 38,
+    "clauses_with_an_observed_violation": 38
+  },
+  "tests": {
+    "by_kind": [
+      {
+        "kind": "unit (trusted wrappers, Given/When/Then)",
+        "passed": 20,
+        "failed": 0,
+        "total": 20,
+        "command": "cargo test -p backend --lib"
+      },
+      {
+        "kind": "integration (HTTP API)",
+        "passed": 17,
+        "failed": 0,
+        "total": 17,
+        "command": "cargo test -p backend --test api"
+      },
+      {
+        "kind": "unit (verified core, executed)",
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "command": "cargo test -p verified --test examples"
+      },
+      {
+        "kind": "property (verified core)",
+        "passed": 1,
+        "failed": 0,
+        "total": 1,
+        "command": "cargo test -p verified --test properties"
+      },
+      {
+        "kind": "property (full pipeline)",
+        "passed": 1,
+        "failed": 0,
+        "total": 1,
+        "command": "cargo test -p backend --test pipeline_properties"
+      },
+      {
+        "kind": "baseline example suite (naive v0)",
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "command": "cargo test -p baseline --test example_tests"
+      },
+      {
+        "kind": "unit (frontend, node:test)",
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "command": "node --test frontend/tests/money.test.js"
+      }
+    ],
+    "totals": {
+      "passed": 60,
+      "failed": 0
+    },
+    "proptest_cases_executed": {
+      "verified/properties": 10000,
+      "backend/pipeline_properties": 2000
+    },
+    "proptest_cases_total": 12000
+  },
+  "baseline": {
+    "bugs_planted": 7,
+    "caught_by_example_tests": 0,
+    "caught_by_property_tests": 6,
+    "caught_by_verus": 7,
+    "naive_v0_example_tests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "reference_fixed_verus_status": "accepted"
+  },
+  "requirements": {
+    "total": 18,
+    "formal": 14,
+    "empirical": 4
+  }
+}
