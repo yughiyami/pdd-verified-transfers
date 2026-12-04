@@ -1,0 +1,10 @@
+flowchart LR
+    P["push / pull request"] --> J["Job en ubuntu-latest"]
+    J --> S1["Instalar Rust (estable + toolchain de cargo-verus)"]
+    S1 --> S2["Descargar Verus x86-linux<br/>release/0.2026.11.29.f823b28"]
+    S2 --> S3["scripts/verify.sh<br/>(cargo verus focus -p verified)"]
+    S3 --> S4["pdd_stats.py tests<br/>(unitarias, HTTP, proptest 10 000, frontend)"]
+    S4 --> S5["scripts/mutate.sh<br/>(57 mutantes deben morir)"]
+    S5 --> S6["scripts/baseline.sh"]
+    S6 --> S7["scripts/pdd_stats.py summary / receipt"]
+    S7 --> S8["Subir results/ como artefacto"]

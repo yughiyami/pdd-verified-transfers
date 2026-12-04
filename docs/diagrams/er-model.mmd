@@ -1,0 +1,38 @@
+erDiagram
+    USERS ||--o{ ACCOUNTS : "es titular de"
+    USERS ||--o{ SESSIONS : "abre"
+    ACCOUNTS ||--o{ LEDGER : "origen (from_id)"
+    ACCOUNTS ||--o{ LEDGER : "destino (to_id)"
+    USERS {
+        int id PK
+        text username UK
+        text display_name
+        text salt
+        text password_hash
+    }
+    ACCOUNTS {
+        int id PK
+        int owner_id FK
+        text label
+        int balance "centavos, 0 a i64::MAX"
+        int active "0 = congelada"
+        int daily_sent "centavos enviados hoy"
+        int daily_day "dia UTC del contador"
+    }
+    LEDGER {
+        int seq PK
+        int entry_id UK
+        int from_id FK
+        int to_id FK
+        int amount "centavos, mayor que 0"
+        int timestamp "ms desde epoch"
+    }
+    SESSIONS {
+        text token_hash PK
+        int user_id FK
+        int expires_at
+    }
+    SETTINGS {
+        text key PK
+        int value
+    }

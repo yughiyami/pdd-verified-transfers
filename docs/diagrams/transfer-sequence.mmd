@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor U as Titular
+    participant F as Frontend
+    participant R as routes.rs (confiable)
+    participant H as handle_transfer (verificado)
+    participant E as SqliteEnv (confiable)
+    participant D as SQLite
+    U->>F: Origen, destino, monto
+    F->>R: POST /api/transfers (Bearer token)
+    R->>R: parse_transfer (JSON a enteros)
+    R->>E: bloqueo exclusivo
+    R->>H: handle_transfer(env, token, from, to, amount)
+    H->>E: authenticate(token)
+    E->>D: buscar sesión vigente
+    alt sin sesión
+        H-->>R: Unauthenticated (H02)
+    else con sesión
+        H->>E: load(), next_entry_id(), now()
+        E->>D: leer cuentas y libro
+        H->>H: find_account x2, transfer (T01..T16)
+        alt rechazo del núcleo
+            H-->>R: Rejected(error), nada cambia (H01)
+        else aceptada
+            H->>E: persist(banco, entrada)
+            E->>D: una transacción: cuentas + asiento
+            H-->>R: Ok(entrada) (H03..H06)
+        end
+    end
+    R-->>F: 200 con la entrada, o error con código estable
+    F-->>U: Recibo o mensaje específico del error
