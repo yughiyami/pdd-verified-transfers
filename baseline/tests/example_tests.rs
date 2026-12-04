@@ -1,7 +1,8 @@
 //! Conventional example-based test suite, the kind an agent writes alongside
 //! the naive implementation. The naive v0 passes all of it.
 
-use baseline::naive::*;
+use baseline::naive::transfer;
+use verified::model::*;
 
 fn bank() -> Bank {
     Bank {
