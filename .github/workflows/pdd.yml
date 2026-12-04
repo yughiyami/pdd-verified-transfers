@@ -1,0 +1,78 @@
+name: pdd
+
+# Proof-Driven Development pipeline: verify with Verus, run every test kind,
+# check that planted bugs are rejected, and publish the evidence as an artifact.
+
+on:
+  push:
+  pull_request:
+
+env:
+  VERUS_TAG: release/0.2026.11.29.f823b28
+  VERUS_ZIP: verus-0.2026.11.29.f823b28-x86-linux.zip
+  CARGO_TERM_COLOR: always
+
+jobs:
+  pdd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchains (stable for the app, 1.100.0 for Verus)
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup toolchain install 1.100.0 --profile minimal
+          rustup default stable
+
+      - name: Download Verus
+        run: |
+          mkdir -p "$RUNNER_TEMP/verus-dl"
+          curl -fsSL -o "$RUNNER_TEMP/verus-dl/verus.zip" \
+            "https://github.com/verus-lang/verus/releases/download/${VERUS_TAG}/${VERUS_ZIP}"
+          unzip -q "$RUNNER_TEMP/verus-dl/verus.zip" -d "$RUNNER_TEMP/verus-dl/out"
+          VERUS_BIN="$(dirname "$(find "$RUNNER_TEMP/verus-dl/out" -name verus -type f | head -n1)")"
+          chmod +x "$VERUS_BIN"/*
+          echo "VERUS_DIR=$VERUS_BIN" >> "$GITHUB_ENV"
+          echo "$VERUS_BIN" >> "$GITHUB_PATH"
+          "$VERUS_BIN/verus" --version
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Verify (Verus)
+        run: bash scripts/verify.sh
+
+      - name: Tests (unit, HTTP, property-based with 10,000 cases, frontend)
+        run: python3 scripts/pdd_stats.py tests
+
+      - name: Mutation check (every planted bug must be rejected by Verus)
+        run: bash scripts/mutate.sh
+
+      - name: Baseline evaluation (naive v0 vs tests vs Verus)
+        run: python3 scripts/baseline.py
+
+      - name: Receipt and summary
+        run: |
+          python3 scripts/pdd_stats.py summary
+          python3 scripts/pdd_stats.py receipt
+          python3 scripts/pdd_stats.py docs
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdd-evidence
+          path: |
+            results/
+            docs/pdd/

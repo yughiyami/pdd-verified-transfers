@@ -1,0 +1,13 @@
+flowchart TD
+    A["1. Intención<br/>(dos oraciones)"] --> B["2. Decisiones<br/>(tarjetas: iff, overflow, ...)"]
+    B --> C["3. Mapa de intención<br/>R1..Rn -> ensures -> pruebas"]
+    C --> D{"4. Alcance"}
+    D -->|"Opción A: solo funciones puras"| E
+    D -->|"Opción B (elegida): + handler"| E["5. Tarjetas de confianza<br/>(TCB + prueba Given/When/Then)"]
+    E --> F["6. Revisión de la especificación<br/>(ensures en lenguaje natural, 2 pasadas)"]
+    F --> G["7. Plan de construcción<br/>implementar -> verus -> pruebas -> huecos"]
+    G --> H["Verus verifica"]
+    H -->|"falla"| I["Corregir código o prueba<br/>(nunca debilitar un ensures)"]
+    I --> H
+    H -->|"pasa"| J["Mutación: errores plantados<br/>deben ser rechazados"]
+    J --> K["Recibo: verificado formalmente<br/>vs probado empíricamente"]

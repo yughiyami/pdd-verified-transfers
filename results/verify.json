@@ -1,0 +1,161 @@
+{
+  "verus_version": "0.2026.11.29.f823b28",
+  "cargo_verus_focus": {
+    "verified": 23,
+    "errors": 0,
+    "wall_seconds": 27.08
+  },
+  "direct": {
+    "verified_items": 23,
+    "errors": 0,
+    "total_ms": 1368,
+    "verification_ms": 960,
+    "smt_run_ms": 147,
+    "wall_seconds": 2.328
+  },
+  "functions": [
+    {
+      "function": "handler::HandlerError::clone",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "handler::HandlerError::fmt",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "handler::StoreError::clone",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "handler::StoreError::fmt",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "handler::handle_transfer",
+      "mode": "exec",
+      "ms": 39,
+      "success": true
+    },
+    {
+      "function": "model::Account::clone",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "model::Account::fmt",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "model::Bank::fmt",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "model::LedgerEntry::clone",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "model::LedgerEntry::fmt",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "model::MAX_BALANCE",
+      "mode": "spec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "model::TransferError::clone",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "model::TransferError::fmt",
+      "mode": "exec",
+      "ms": 0,
+      "success": true
+    },
+    {
+      "function": "model::lemma_total_conserved_by_transfer",
+      "mode": "proof",
+      "ms": 6,
+      "success": true
+    },
+    {
+      "function": "model::lemma_total_update",
+      "mode": "proof",
+      "ms": 12,
+      "success": true
+    },
+    {
+      "function": "model::total",
+      "mode": "spec",
+      "ms": 2,
+      "success": true
+    },
+    {
+      "function": "ops::decide_transfer",
+      "mode": "exec",
+      "ms": 20,
+      "success": true
+    },
+    {
+      "function": "ops::deposit",
+      "mode": "exec",
+      "ms": 15,
+      "success": true
+    },
+    {
+      "function": "ops::find_account",
+      "mode": "exec",
+      "ms": 11,
+      "success": true
+    },
+    {
+      "function": "ops::lemma_allowed_iff_no_error",
+      "mode": "proof",
+      "ms": 4,
+      "success": true
+    },
+    {
+      "function": "ops::transfer",
+      "mode": "exec",
+      "ms": 21,
+      "success": true
+    },
+    {
+      "function": "ops::withdraw",
+      "mode": "exec",
+      "ms": 12,
+      "success": true
+    }
+  ],
+  "by_mode": {
+    "exec": 17,
+    "proof": 3,
+    "spec": 2
+  },
+  "by_mode_user_written": {
+    "exec": 6,
+    "proof": 3,
+    "spec": 2
+  },
+  "derived_boilerplate_items": 11
+}

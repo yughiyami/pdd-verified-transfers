@@ -1,0 +1,515 @@
+{
+  "summary": {
+    "bugs_planted": 7,
+    "caught_by_example_tests": 0,
+    "caught_by_property_tests": 6,
+    "caught_by_verus": 7,
+    "naive_v0_example_tests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "naive_v0_verus": {
+      "status": "rejected",
+      "errors": 1,
+      "violated_clauses": [
+        "T01",
+        "T02",
+        "T04",
+        "T07",
+        "T08",
+        "T09",
+        "T13"
+      ],
+      "other_obligations_failed": [
+        "possible arithmetic underflow/overflow"
+      ]
+    },
+    "reference_fixed_verus_status": "accepted",
+    "reference_fixed_property_detected": false,
+    "reference_fixed_example_failed": 0
+  },
+  "bugs": [
+    {
+      "id": "B1",
+      "title": "Silent wrap-around when crediting the destination",
+      "caught_by_example_tests": false,
+      "caught_by_property_tests": true,
+      "property_first_violating_case": 5,
+      "properties_violated": [
+        "P1-decision-matches-oracle"
+      ],
+      "caught_by_verus": true,
+      "verus_violated_clauses": [
+        "T01",
+        "T08"
+      ],
+      "verus_other_obligations_failed": [
+        "precondition not satisfied"
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "Self-transfer creates money (read-compute-write on the same account)",
+      "caught_by_example_tests": false,
+      "caught_by_property_tests": true,
+      "property_first_violating_case": 1,
+      "properties_violated": [
+        "P1-decision-matches-oracle",
+        "P3-total-money-conserved",
+        "P4-balances-move-by-amount",
+        "P5-daily-counter-grows-by-amount"
+      ],
+      "caught_by_verus": true,
+      "verus_violated_clauses": [
+        "T01",
+        "T02",
+        "T07",
+        "T09"
+      ],
+      "verus_other_obligations_failed": [
+        "precondition not satisfied"
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "Daily-limit error is detected AFTER the source was already debited (no rollback)",
+      "caught_by_example_tests": false,
+      "caught_by_property_tests": true,
+      "property_first_violating_case": 1,
+      "properties_violated": [
+        "P1-decision-matches-oracle",
+        "P2-error-leaves-state-unchanged"
+      ],
+      "caught_by_verus": true,
+      "verus_violated_clauses": [
+        "T02",
+        "T04"
+      ],
+      "verus_other_obligations_failed": [
+        "possible arithmetic underflow/overflow"
+      ]
+    },
+    {
+      "id": "B4",
+      "title": "Daily limit off by one (a transfer reaching exactly the limit is rejected)",
+      "caught_by_example_tests": false,
+      "caught_by_property_tests": true,
+      "property_first_violating_case": 4,
+      "properties_violated": [
+        "P1-decision-matches-oracle"
+      ],
+      "caught_by_verus": true,
+      "verus_violated_clauses": [
+        "T01",
+        "T02"
+      ],
+      "verus_other_obligations_failed": []
+    },
+    {
+      "id": "B5",
+      "title": "Frozen destination account is never checked",
+      "caught_by_example_tests": false,
+      "caught_by_property_tests": true,
+      "property_first_violating_case": 1,
+      "properties_violated": [
+        "P1-decision-matches-oracle"
+      ],
+      "caught_by_verus": true,
+      "verus_violated_clauses": [
+        "T01",
+        "T02"
+      ],
+      "verus_other_obligations_failed": []
+    },
+    {
+      "id": "B6",
+      "title": "Daily counter is never updated (limit can be bypassed by repetition)",
+      "caught_by_example_tests": false,
+      "caught_by_property_tests": true,
+      "property_first_violating_case": 2,
+      "properties_violated": [
+        "P5-daily-counter-grows-by-amount"
+      ],
+      "caught_by_verus": true,
+      "verus_violated_clauses": [
+        "T09"
+      ],
+      "verus_other_obligations_failed": []
+    },
+    {
+      "id": "B7",
+      "title": "Unchecked addition daily_sent + amount can overflow (panic in debug, wrap in release)",
+      "caught_by_example_tests": false,
+      "caught_by_property_tests": false,
+      "property_first_violating_case": null,
+      "properties_violated": [],
+      "caught_by_verus": true,
+      "verus_violated_clauses": [],
+      "verus_other_obligations_failed": [
+        "possible arithmetic underflow/overflow"
+      ]
+    }
+  ],
+  "variants": {
+    "naive-v0": {
+      "verus": {
+        "status": "rejected",
+        "verified_items": 18,
+        "errors": 1,
+        "violated_clauses": [
+          "T01",
+          "T02",
+          "T04",
+          "T07",
+          "T08",
+          "T09",
+          "T13"
+        ],
+        "other_obligations_failed": [
+          "possible arithmetic underflow/overflow"
+        ]
+      },
+      "example_tests": {
+        "passed": 10,
+        "failed": 0,
+        "failed_tests": []
+      },
+      "property_tests": {
+        "cases": 10000,
+        "cases_with_panic": 0,
+        "first_panic_case": null,
+        "first_violating_case": {
+          "P1-decision-matches-oracle": 1,
+          "P2-error-leaves-state-unchanged": 1,
+          "P3-total-money-conserved": 1,
+          "P4-balances-move-by-amount": 1,
+          "P5-daily-counter-grows-by-amount": 1
+        },
+        "properties_checked": [
+          "P1-decision-matches-oracle",
+          "P2-error-leaves-state-unchanged",
+          "P3-total-money-conserved",
+          "P4-balances-move-by-amount",
+          "P5-daily-counter-grows-by-amount",
+          "P6-ledger-appends-exact-entry",
+          "P7-other-accounts-unchanged"
+        ],
+        "violated_cases": {
+          "P1-decision-matches-oracle": 9219,
+          "P2-error-leaves-state-unchanged": 6478,
+          "P3-total-money-conserved": 3985,
+          "P4-balances-move-by-amount": 3985,
+          "P5-daily-counter-grows-by-amount": 7309
+        },
+        "detected": true
+      }
+    },
+    "reference-fixed": {
+      "verus": {
+        "status": "accepted",
+        "verified_items": 19,
+        "errors": 0,
+        "violated_clauses": [],
+        "other_obligations_failed": []
+      },
+      "example_tests": {
+        "passed": 10,
+        "failed": 0,
+        "failed_tests": []
+      },
+      "property_tests": {
+        "cases": 10000,
+        "cases_with_panic": 0,
+        "first_panic_case": null,
+        "first_violating_case": {},
+        "properties_checked": [
+          "P1-decision-matches-oracle",
+          "P2-error-leaves-state-unchanged",
+          "P3-total-money-conserved",
+          "P4-balances-move-by-amount",
+          "P5-daily-counter-grows-by-amount",
+          "P6-ledger-appends-exact-entry",
+          "P7-other-accounts-unchanged"
+        ],
+        "violated_cases": {},
+        "detected": false
+      }
+    },
+    "only-B1": {
+      "verus": {
+        "status": "rejected",
+        "verified_items": 18,
+        "errors": 1,
+        "violated_clauses": [
+          "T01",
+          "T08"
+        ],
+        "other_obligations_failed": [
+          "precondition not satisfied"
+        ]
+      },
+      "example_tests": {
+        "passed": 10,
+        "failed": 0,
+        "failed_tests": []
+      },
+      "property_tests": {
+        "cases": 10000,
+        "cases_with_panic": 0,
+        "first_panic_case": null,
+        "first_violating_case": {
+          "P1-decision-matches-oracle": 5
+        },
+        "properties_checked": [
+          "P1-decision-matches-oracle",
+          "P2-error-leaves-state-unchanged",
+          "P3-total-money-conserved",
+          "P4-balances-move-by-amount",
+          "P5-daily-counter-grows-by-amount",
+          "P6-ledger-appends-exact-entry",
+          "P7-other-accounts-unchanged"
+        ],
+        "violated_cases": {
+          "P1-decision-matches-oracle": 2262
+        },
+        "detected": true
+      }
+    },
+    "only-B2": {
+      "verus": {
+        "status": "rejected",
+        "verified_items": 18,
+        "errors": 1,
+        "violated_clauses": [
+          "T01",
+          "T02",
+          "T07",
+          "T09"
+        ],
+        "other_obligations_failed": [
+          "precondition not satisfied"
+        ]
+      },
+      "example_tests": {
+        "passed": 10,
+        "failed": 0,
+        "failed_tests": []
+      },
+      "property_tests": {
+        "cases": 10000,
+        "cases_with_panic": 0,
+        "first_panic_case": null,
+        "first_violating_case": {
+          "P1-decision-matches-oracle": 1,
+          "P3-total-money-conserved": 3,
+          "P4-balances-move-by-amount": 3,
+          "P5-daily-counter-grows-by-amount": 3
+        },
+        "properties_checked": [
+          "P1-decision-matches-oracle",
+          "P2-error-leaves-state-unchanged",
+          "P3-total-money-conserved",
+          "P4-balances-move-by-amount",
+          "P5-daily-counter-grows-by-amount",
+          "P6-ledger-appends-exact-entry",
+          "P7-other-accounts-unchanged"
+        ],
+        "violated_cases": {
+          "P1-decision-matches-oracle": 8805,
+          "P3-total-money-conserved": 3555,
+          "P4-balances-move-by-amount": 3555,
+          "P5-daily-counter-grows-by-amount": 3555
+        },
+        "detected": true
+      }
+    },
+    "only-B3": {
+      "verus": {
+        "status": "rejected",
+        "verified_items": 18,
+        "errors": 1,
+        "violated_clauses": [
+          "T02",
+          "T04"
+        ],
+        "other_obligations_failed": [
+          "possible arithmetic underflow/overflow"
+        ]
+      },
+      "example_tests": {
+        "passed": 10,
+        "failed": 0,
+        "failed_tests": []
+      },
+      "property_tests": {
+        "cases": 10000,
+        "cases_with_panic": 0,
+        "first_panic_case": null,
+        "first_violating_case": {
+          "P1-decision-matches-oracle": 1,
+          "P2-error-leaves-state-unchanged": 2
+        },
+        "properties_checked": [
+          "P1-decision-matches-oracle",
+          "P2-error-leaves-state-unchanged",
+          "P3-total-money-conserved",
+          "P4-balances-move-by-amount",
+          "P5-daily-counter-grows-by-amount",
+          "P6-ledger-appends-exact-entry",
+          "P7-other-accounts-unchanged"
+        ],
+        "violated_cases": {
+          "P1-decision-matches-oracle": 2016,
+          "P2-error-leaves-state-unchanged": 4004
+        },
+        "detected": true
+      }
+    },
+    "only-B4": {
+      "verus": {
+        "status": "rejected",
+        "verified_items": 18,
+        "errors": 1,
+        "violated_clauses": [
+          "T01",
+          "T02"
+        ],
+        "other_obligations_failed": []
+      },
+      "example_tests": {
+        "passed": 10,
+        "failed": 0,
+        "failed_tests": []
+      },
+      "property_tests": {
+        "cases": 10000,
+        "cases_with_panic": 0,
+        "first_panic_case": null,
+        "first_violating_case": {
+          "P1-decision-matches-oracle": 4
+        },
+        "properties_checked": [
+          "P1-decision-matches-oracle",
+          "P2-error-leaves-state-unchanged",
+          "P3-total-money-conserved",
+          "P4-balances-move-by-amount",
+          "P5-daily-counter-grows-by-amount",
+          "P6-ledger-appends-exact-entry",
+          "P7-other-accounts-unchanged"
+        ],
+        "violated_cases": {
+          "P1-decision-matches-oracle": 1166
+        },
+        "detected": true
+      }
+    },
+    "only-B5": {
+      "verus": {
+        "status": "rejected",
+        "verified_items": 18,
+        "errors": 1,
+        "violated_clauses": [
+          "T01",
+          "T02"
+        ],
+        "other_obligations_failed": []
+      },
+      "example_tests": {
+        "passed": 10,
+        "failed": 0,
+        "failed_tests": []
+      },
+      "property_tests": {
+        "cases": 10000,
+        "cases_with_panic": 0,
+        "first_panic_case": null,
+        "first_violating_case": {
+          "P1-decision-matches-oracle": 1
+        },
+        "properties_checked": [
+          "P1-decision-matches-oracle",
+          "P2-error-leaves-state-unchanged",
+          "P3-total-money-conserved",
+          "P4-balances-move-by-amount",
+          "P5-daily-counter-grows-by-amount",
+          "P6-ledger-appends-exact-entry",
+          "P7-other-accounts-unchanged"
+        ],
+        "violated_cases": {
+          "P1-decision-matches-oracle": 3565
+        },
+        "detected": true
+      }
+    },
+    "only-B6": {
+      "verus": {
+        "status": "rejected",
+        "verified_items": 18,
+        "errors": 1,
+        "violated_clauses": [
+          "T09"
+        ],
+        "other_obligations_failed": []
+      },
+      "example_tests": {
+        "passed": 10,
+        "failed": 0,
+        "failed_tests": []
+      },
+      "property_tests": {
+        "cases": 10000,
+        "cases_with_panic": 0,
+        "first_panic_case": null,
+        "first_violating_case": {
+          "P5-daily-counter-grows-by-amount": 2
+        },
+        "properties_checked": [
+          "P1-decision-matches-oracle",
+          "P2-error-leaves-state-unchanged",
+          "P3-total-money-conserved",
+          "P4-balances-move-by-amount",
+          "P5-daily-counter-grows-by-amount",
+          "P6-ledger-appends-exact-entry",
+          "P7-other-accounts-unchanged"
+        ],
+        "violated_cases": {
+          "P5-daily-counter-grows-by-amount": 5491
+        },
+        "detected": true
+      }
+    },
+    "only-B7": {
+      "verus": {
+        "status": "rejected",
+        "verified_items": 18,
+        "errors": 1,
+        "violated_clauses": [],
+        "other_obligations_failed": [
+          "possible arithmetic underflow/overflow"
+        ]
+      },
+      "example_tests": {
+        "passed": 10,
+        "failed": 0,
+        "failed_tests": []
+      },
+      "property_tests": {
+        "cases": 10000,
+        "cases_with_panic": 0,
+        "first_panic_case": null,
+        "first_violating_case": {},
+        "properties_checked": [
+          "P1-decision-matches-oracle",
+          "P2-error-leaves-state-unchanged",
+          "P3-total-money-conserved",
+          "P4-balances-move-by-amount",
+          "P5-daily-counter-grows-by-amount",
+          "P6-ledger-appends-exact-entry",
+          "P7-other-accounts-unchanged"
+        ],
+        "violated_cases": {},
+        "detected": false
+      }
+    }
+  }
+}

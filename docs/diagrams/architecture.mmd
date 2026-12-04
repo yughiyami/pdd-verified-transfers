@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph Browser["Navegador (frontend/ - HTML, CSS, JS)"]
+        UI["Login, Resumen, Transferir,<br/>Historial, Verificación"]
+    end
+    subgraph Backend["backend/ (Axum)"]
+        direction TB
+        R["routes.rs"]
+        subgraph TCB["Base de confianza (probada, no demostrada)"]
+            HM["http_map: JSON y errores"]
+            AU["auth: sesiones"]
+            CK["clock / idgen"]
+            ST["store: SqliteEnv"]
+        end
+        subgraph Core["verified/ (demostrado con Verus)"]
+            H["handle_transfer&lt;E: Env&gt;"]
+            T["transfer / decide_transfer<br/>deposit / withdraw"]
+            L["lemma_total_conserved_by_transfer"]
+        end
+    end
+    DB[("SQLite")]
+    UI -- "HTTP/JSON" --> R
+    R --> HM
+    R --> AU
+    R --> H
+    H --> T
+    T --> L
+    H -. "trait Env (contrato asumido)" .-> ST
+    ST --> CK
+    ST --> DB
+    AU --> DB
+    R -. "GET /api/verification" .-> RC["results/receipt.json"]

@@ -3,3 +3,17 @@ name = "baseline"
 version.workspace = true
 edition.workspace = true
 description = "Naive v0 transfer, written the way an AI agent typically writes it without proofs"
+
+[dependencies]
+verified = { path = "../verified" }
+vstd = "=0.0.0-2026-11-29-0413"
+
+[dev-dependencies]
+proptest = "1"
+serde_json = "1"
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_only)'] }

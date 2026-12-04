@@ -1,0 +1,124 @@
+{
+  "groups": [
+    {
+      "kind": "unit (trusted wrappers, Given/When/Then)",
+      "passed": 20,
+      "failed": 0,
+      "total": 20,
+      "command": "cargo test -p backend --lib"
+    },
+    {
+      "kind": "integration (HTTP API)",
+      "passed": 17,
+      "failed": 0,
+      "total": 17,
+      "command": "cargo test -p backend --test api"
+    },
+    {
+      "kind": "unit (verified core, executed)",
+      "passed": 7,
+      "failed": 0,
+      "total": 7,
+      "command": "cargo test -p verified --test examples"
+    },
+    {
+      "kind": "property (verified core)",
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "command": "cargo test -p verified --test properties"
+    },
+    {
+      "kind": "property (full pipeline)",
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "command": "cargo test -p backend --test pipeline_properties"
+    },
+    {
+      "kind": "baseline example suite (naive v0)",
+      "passed": 10,
+      "failed": 0,
+      "total": 10,
+      "command": "cargo test -p baseline --test example_tests"
+    },
+    {
+      "kind": "unit (frontend, node:test)",
+      "passed": 4,
+      "failed": 0,
+      "total": 4,
+      "command": "node --test frontend/tests/money.test.js"
+    }
+  ],
+  "totals": {
+    "passed": 60,
+    "failed": 0
+  },
+  "proptest_cases_executed": {
+    "verified/properties": 10000,
+    "backend/pipeline_properties": 2000
+  },
+  "proptest_cases_total": 12000,
+  "test_status": {
+    "given_fixed_clock_when_advanced_past_midnight_then_day_increments": "ok",
+    "given_system_clock_when_read_twice_then_time_does_not_go_backwards": "ok",
+    "given_every_error_variant_when_mapped_then_codes_are_distinct": "ok",
+    "given_every_error_variant_when_mapped_then_status_is_a_client_or_server_error": "ok",
+    "given_negative_float_string_or_extra_field_when_parsed_then_rejected": "ok",
+    "given_wellformed_json_when_parsed_then_numbers_are_preserved": "ok",
+    "given_unknown_token_when_lookup_then_none": "ok",
+    "given_wrong_password_when_verify_then_none": "ok",
+    "given_logged_out_token_when_lookup_then_none": "ok",
+    "given_empty_ledger_when_next_id_then_returns_one": "ok",
+    "given_valid_credentials_when_verify_then_returns_user": "ok",
+    "given_issued_token_when_lookup_then_returns_its_user": "ok",
+    "given_closed_schema_when_lookup_then_fails_closed": "ok",
+    "given_committed_state_when_load_then_returns_exactly_it": "ok",
+    "given_modified_bank_when_persist_then_load_returns_the_same_bank": "ok",
+    "given_ledger_with_entries_when_next_id_then_id_is_unused": "ok",
+    "given_failure_midway_when_persist_then_nothing_is_committed": "ok",
+    "given_unknown_account_when_persist_then_error_and_rollback": "ok",
+    "given_new_day_when_rollover_then_daily_counters_reset": "ok",
+    "given_expired_token_when_lookup_then_none": "ok",
+    "given_frontend_dir_when_requesting_root_then_index_html_is_served": "ok",
+    "given_funds_when_transfer_then_balances_move_and_total_is_conserved": "ok",
+    "given_logged_out_token_when_listing_accounts_then_401": "ok",
+    "given_malformed_body_when_transfer_then_400": "ok",
+    "given_no_token_when_listing_accounts_then_401": "ok",
+    "given_payee_id_when_holder_lookup_then_name_without_balance": "ok",
+    "given_running_server_when_health_then_ok": "ok",
+    "given_concurrent_transfers_when_all_complete_then_total_is_conserved_and_ledger_matches": "ok",
+    "given_receipt_file_when_requesting_verification_then_it_is_served_else_503": "ok",
+    "given_expired_session_when_transfer_then_401": "ok",
+    "given_demo_user_when_login_then_token_returned": "ok",
+    "given_wrong_password_when_login_then_401": "ok",
+    "given_ana_when_listing_accounts_then_only_her_three_accounts_with_one_frozen": "ok",
+    "given_transfer_when_listing_history_then_both_parties_see_it_with_direction": "ok",
+    "given_unauthenticated_caller_when_transfer_then_401_and_nothing_moves": "ok",
+    "given_daily_limit_boundary_when_transfer_then_exact_limit_ok_and_one_more_cent_rejected": "ok",
+    "given_each_rejection_when_transfer_then_expected_status_code_and_state_untouched": "ok",
+    "given_destination_near_maximum_when_transfer_then_overflow_error_and_no_change": "ok",
+    "given_ids_when_find_account_then_position_or_none": "ok",
+    "given_daily_limit_boundary_when_transfer_then_limit_is_inclusive": "ok",
+    "given_funds_when_transfer_then_money_moves_and_ledger_has_one_entry": "ok",
+    "given_deposit_and_withdraw_when_applied_then_total_changes_by_exactly_the_amount": "ok",
+    "given_precedence_conflicts_when_transfer_then_first_failing_condition_wins": "ok",
+    "given_each_failing_condition_when_transfer_then_matching_error_and_no_change": "ok",
+    "random_operation_sequences_preserve_every_invariant": "ok",
+    "pipeline_conserves_money_and_errors_change_nothing": "ok",
+    "frozen_source_is_rejected": "ok",
+    "two_transfers_accumulate": "ok",
+    "daily_limit_is_enforced": "ok",
+    "total_money_is_conserved_on_success": "ok",
+    "insufficient_funds_is_rejected": "ok",
+    "transfer_moves_money_between_accounts": "ok",
+    "transfer_appends_one_ledger_entry": "ok",
+    "only_the_owner_can_send": "ok",
+    "unknown_account_is_rejected": "ok",
+    "zero_amount_is_rejected": "ok",
+    "formatCents groups thousands and keeps two decimals": "ok",
+    "parseMoneyToCents reads plain, dotted and comma decimals": "ok",
+    "parseMoneyToCents rejects invalid text without floating point surprises": "ok",
+    "format and parse round-trip for many amounts": "ok"
+  }
+}

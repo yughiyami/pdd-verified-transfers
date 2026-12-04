@@ -8,3 +8,5 @@
 .scratch/
 .mutants/
 *.log
+__pycache__/
+*.pyc

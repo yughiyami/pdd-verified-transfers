@@ -1,0 +1,160 @@
+{
+  "intent": [
+    "Money only moves when the source account has enough funds, and the total money in the bank never changes.",
+    "Only the owner of an active account can send money from it."
+  ],
+  "requirements": [
+    {
+      "id": "R1", "intent": 1, "kind": "formal",
+      "title": "El dinero solo se mueve si y solo si se cumplen las condiciones de negocio",
+      "statement": "Una transferencia tiene éxito si y solo si: monto > 0, cuentas distintas y existentes, el invocador es dueño del origen, origen y destino activos, saldo origen >= monto, el límite diario no se supera y el saldo destino no desborda.",
+      "clauses": ["DT01", "T01"],
+      "tests": ["given_funds_when_transfer_then_money_moves_and_ledger_has_one_entry", "given_each_failing_condition_when_transfer_then_matching_error_and_no_change", "random_operation_sequences_preserve_every_invariant"],
+      "trusted": []
+    },
+    {
+      "id": "R2", "intent": 1, "kind": "formal",
+      "title": "Fondos suficientes: el origen nunca queda en negativo",
+      "statement": "Si el saldo del origen es menor que el monto, la transferencia se rechaza con InsufficientFunds; si se acepta, el origen pierde exactamente el monto.",
+      "clauses": ["T01", "T07"],
+      "tests": ["given_each_failing_condition_when_transfer_then_matching_error_and_no_change", "given_each_rejection_when_transfer_then_expected_status_code_and_state_untouched"],
+      "trusted": []
+    },
+    {
+      "id": "R3", "intent": 1, "kind": "formal",
+      "title": "El dinero total del banco nunca cambia en una transferencia",
+      "statement": "La suma de todos los saldos es idéntica antes y después de una transferencia aceptada (lema de conservación sobre secuencias actualizadas), también extremo a extremo en el handler.",
+      "clauses": ["T13", "H04", "T08"],
+      "tests": ["random_operation_sequences_preserve_every_invariant", "pipeline_conserves_money_and_errors_change_nothing", "given_funds_when_transfer_then_balances_move_and_total_is_conserved", "given_concurrent_transfers_when_all_complete_then_total_is_conserved_and_ledger_matches"],
+      "trusted": ["TC-STORE"]
+    },
+    {
+      "id": "R4", "intent": 2, "kind": "formal",
+      "title": "Solo el dueño de una cuenta activa puede enviar desde ella",
+      "statement": "Una transferencia aceptada exige que el usuario autenticado sea el dueño del origen y que el origen esté activo; sin sesión válida nunca se mueve dinero.",
+      "clauses": ["T01", "H02", "H03"],
+      "tests": ["given_each_failing_condition_when_transfer_then_matching_error_and_no_change", "given_unauthenticated_caller_when_transfer_then_401_and_nothing_moves", "given_each_rejection_when_transfer_then_expected_status_code_and_state_untouched"],
+      "trusted": ["TC-AUTH"]
+    },
+    {
+      "id": "R5", "intent": 1, "kind": "formal",
+      "title": "Un rechazo no deja rastro (atomicidad lógica)",
+      "statement": "Si la transferencia falla por cualquier motivo, cuentas y libro mayor quedan exactamente iguales, y el estado persistido no cambia.",
+      "clauses": ["T04", "T05", "H01"],
+      "tests": ["given_each_failing_condition_when_transfer_then_matching_error_and_no_change", "pipeline_conserves_money_and_errors_change_nothing", "given_each_rejection_when_transfer_then_expected_status_code_and_state_untouched"],
+      "trusted": ["TC-STORE"]
+    },
+    {
+      "id": "R6", "intent": 1, "kind": "formal",
+      "title": "Cada transferencia aceptada deja exactamente un asiento correcto",
+      "statement": "Se agrega exactamente una entrada al libro mayor, el historial previo se conserva y la entrada registra origen, destino, monto, id y marca de tiempo correctos.",
+      "clauses": ["T14", "T15", "T16", "H05", "H06"],
+      "tests": ["given_funds_when_transfer_then_money_moves_and_ledger_has_one_entry", "given_transfer_when_listing_history_then_both_parties_see_it_with_direction"],
+      "trusted": ["TC-IDGEN", "TC-CLOCK", "TC-STORE"]
+    },
+    {
+      "id": "R7", "intent": 1, "kind": "formal",
+      "title": "No se permiten montos nulos ni auto-transferencias",
+      "statement": "Monto cero y origen = destino se rechazan (ZeroAmount, SameAccount) sin modificar estado.",
+      "clauses": ["T01", "T02"],
+      "tests": ["given_each_failing_condition_when_transfer_then_matching_error_and_no_change"],
+      "trusted": []
+    },
+    {
+      "id": "R8", "intent": 2, "kind": "formal",
+      "title": "Las cuentas congeladas no envían ni reciben",
+      "statement": "Una cuenta inactiva (congelada) como origen o destino produce SourceFrozen o DestinationFrozen y nada cambia.",
+      "clauses": ["T01", "T02"],
+      "tests": ["given_each_failing_condition_when_transfer_then_matching_error_and_no_change", "given_each_rejection_when_transfer_then_expected_status_code_and_state_untouched"],
+      "trusted": []
+    },
+    {
+      "id": "R9", "intent": 1, "kind": "formal",
+      "title": "Límite diario inclusivo y contador exacto",
+      "statement": "enviado_hoy + monto <= límite se acepta y el contador crece exactamente en monto; un centavo más se rechaza con DailyLimitExceeded.",
+      "clauses": ["T01", "T09"],
+      "tests": ["given_daily_limit_boundary_when_transfer_then_limit_is_inclusive", "given_daily_limit_boundary_when_transfer_then_exact_limit_ok_and_one_more_cent_rejected"],
+      "trusted": ["TC-CLOCK"]
+    },
+    {
+      "id": "R10", "intent": 1, "kind": "formal",
+      "title": "El saldo del destino nunca desborda",
+      "statement": "Si saldo_destino + monto supera MAX_BALANCE (i64::MAX, el máximo representable por el almacén) la transferencia se rechaza con Overflow; no existe aritmética con envoltura.",
+      "clauses": ["T01", "T02"],
+      "tests": ["given_destination_near_maximum_when_transfer_then_overflow_error_and_no_change"],
+      "trusted": ["TC-STORE"]
+    },
+    {
+      "id": "R11", "intent": 1, "kind": "formal",
+      "title": "El error devuelto es la primera condición que falla (precedencia)",
+      "statement": "Cuando fallan varias condiciones a la vez, la variante de error está determinada por un orden fijo y especificado.",
+      "clauses": ["DT02", "T02"],
+      "tests": ["given_precedence_conflicts_when_transfer_then_first_failing_condition_wins"],
+      "trusted": ["TC-ERRMAP"]
+    },
+    {
+      "id": "R12", "intent": 1, "kind": "formal",
+      "title": "Solo cambian las dos cuentas involucradas",
+      "statement": "Las demás cuentas, y los campos de identidad (id, dueño, activo) de origen y destino, permanecen idénticos.",
+      "clauses": ["T06", "T10", "T11", "T12"],
+      "tests": ["random_operation_sequences_preserve_every_invariant"],
+      "trusted": []
+    },
+    {
+      "id": "R13", "intent": 1, "kind": "formal",
+      "title": "Depósito y retiro: el total cambia exactamente en el monto",
+      "statement": "deposit y withdraw son si y solo si sus condiciones; el total del banco crece/decrece exactamente en el monto y los errores no modifican nada.",
+      "clauses": ["D01", "D02", "D03", "D04", "D05", "D06", "W01", "W02", "W03", "W04", "W05", "W06"],
+      "tests": ["given_deposit_and_withdraw_when_applied_then_total_changes_by_exactly_the_amount"],
+      "trusted": []
+    },
+    {
+      "id": "R14", "intent": 1, "kind": "formal",
+      "title": "La búsqueda de cuenta por id es correcta",
+      "statement": "find_account devuelve una posición cuyo id coincide, o None solo si ninguna cuenta tiene ese id.",
+      "clauses": ["F01", "F02"],
+      "tests": ["given_ids_when_find_account_then_position_or_none"],
+      "trusted": []
+    },
+    {
+      "id": "R15", "intent": 2, "kind": "empirical",
+      "title": "Las sesiones: solo un token vigente emitido a un usuario lo autentica",
+      "statement": "Verus asume el contrato de TC-AUTH; las pruebas lo ejercitan (token válido, desconocido, expirado, cerrado, fallo de BD).",
+      "clauses": [],
+      "tests": ["given_valid_credentials_when_verify_then_returns_user", "given_wrong_password_when_verify_then_none", "given_issued_token_when_lookup_then_returns_its_user", "given_unknown_token_when_lookup_then_none", "given_expired_token_when_lookup_then_none", "given_logged_out_token_when_lookup_then_none", "given_closed_schema_when_lookup_then_fails_closed", "given_expired_session_when_transfer_then_401"],
+      "trusted": ["TC-AUTH"]
+    },
+    {
+      "id": "R16", "intent": 1, "kind": "empirical",
+      "title": "La persistencia en SQLite es atómica y fiel",
+      "statement": "load devuelve exactamente lo confirmado; persist confirma todo o nada (rollback ante fallo a mitad de transacción).",
+      "clauses": [],
+      "tests": ["given_committed_state_when_load_then_returns_exactly_it", "given_modified_bank_when_persist_then_load_returns_the_same_bank", "given_failure_midway_when_persist_then_nothing_is_committed", "given_unknown_account_when_persist_then_error_and_rollback"],
+      "trusted": ["TC-STORE"]
+    },
+    {
+      "id": "R17", "intent": 1, "kind": "empirical",
+      "title": "Reloj, ventana diaria e ids de asiento",
+      "statement": "El reloj no retrocede, la ventana diaria se reinicia al cambiar de día y los ids de asiento nunca se repiten.",
+      "clauses": [],
+      "tests": ["given_system_clock_when_read_twice_then_time_does_not_go_backwards", "given_fixed_clock_when_advanced_past_midnight_then_day_increments", "given_new_day_when_rollover_then_daily_counters_reset", "given_empty_ledger_when_next_id_then_returns_one", "given_ledger_with_entries_when_next_id_then_id_is_unused"],
+      "trusted": ["TC-CLOCK", "TC-IDGEN"]
+    },
+    {
+      "id": "R18", "intent": 1, "kind": "empirical",
+      "title": "Mapeo HTTP/JSON y de errores fiel e inyectivo",
+      "statement": "El JSON se decodifica sin pérdida (rechaza negativos, decimales, cadenas y campos extra) y cada variante de error tiene un código distinto.",
+      "clauses": [],
+      "tests": ["given_every_error_variant_when_mapped_then_codes_are_distinct", "given_every_error_variant_when_mapped_then_status_is_a_client_or_server_error", "given_wellformed_json_when_parsed_then_numbers_are_preserved", "given_negative_float_string_or_extra_field_when_parsed_then_rejected", "given_malformed_body_when_transfer_then_400"],
+      "trusted": ["TC-HTTP", "TC-ERRMAP"]
+    }
+  ],
+  "trust_cards": [
+    {"id": "TC-STORE", "name": "SQLite load/persist (transacción atómica)"},
+    {"id": "TC-AUTH", "name": "Autenticación y sesiones"},
+    {"id": "TC-CLOCK", "name": "Reloj y ventana diaria"},
+    {"id": "TC-IDGEN", "name": "Generación de ids de asiento"},
+    {"id": "TC-HTTP", "name": "Mapeo HTTP/JSON"},
+    {"id": "TC-ERRMAP", "name": "Mapeo de errores"}
+  ]
+}

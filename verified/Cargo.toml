@@ -1,0 +1,19 @@
+[package]
+name = "verified"
+version.workspace = true
+edition.workspace = true
+description = "Formally verified core of the bank-transfer app (Verus). The backend runs this exact source."
+
+[dependencies]
+vstd = "=0.0.0-2026-11-29-0413"
+
+[dev-dependencies]
+proptest = "1"
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+# Ghost code is erased by a normal `cargo build`; `verus_only` guards imports
+# that only exist while Verus is running.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_only)'] }
