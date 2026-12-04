@@ -529,7 +529,7 @@ def cmd_receipt():
         "tests": {"totals": tests["totals"], "proptest_cases_total": tests["proptest_cases_total"]},
         "baseline": (base or {}).get("summary"),
         "stats": summ,
-        "assumptions": "Formal results hold under the contracts of the trusted Env (docs/pdd/05-trust-cards.md); those are tested, not proved.",
+        "assumptions": "Los resultados formales valen bajo los contratos del Env confiable (docs/pdd/05-trust-cards.md); esos contratos se prueban, no se demuestran.",
     }
     write_json("receipt.json", receipt)
     print(json.dumps(receipt["counts"]), "->", os.path.join(RES, "receipt.json"))
