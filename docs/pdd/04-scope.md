@@ -23,7 +23,7 @@ Se verifica el núcleo puro **y** la lógica de decisión del handler, tratando 
 
 - **Alcance inicial (borrador del plan):** Opción A.
 - **Cambio:** tras comprobar en un prototipo que esta versión de Verus (`0.2026.11.29`) soporta traits con funciones `spec` abstractas y contratos sobre `&mut self` (sintaxis `final(x)`/`old(x)`), se amplió a la **Opción B**.
-- **Efecto sobre el TCB:** el TCB crece en contratos explícitos (5 métodos, 8 cláusulas `ensures` asumidas) pero se reduce en código confiable: el orden de las operaciones del handler pasa a estar demostrado.
+- **Efecto sobre el TCB:** el TCB crece en contratos explícitos (5 métodos, 7 cláusulas `ensures` asumidas) pero se reduce en código confiable: el orden de las operaciones del handler pasa a estar demostrado.
 - **Estado de re-firma:** *pendiente de la persona responsable del proyecto.* Este documento registra el cambio; no se simula una aprobación humana.
 
 ## Fuera de alcance (explícito)

@@ -562,6 +562,14 @@ def cmd_docs():
         ts = "<br>".join(f"`{t['name']}`" for t in r["tests"])
         rows.append(f"| **{r['id']}** | {r['status']} | {cl} | {ts} | {', '.join(r['mutants_killed']) or '—'} |")
     replace_block(os.path.join(d, "03-intent-map.md"), "intent-map", "\n".join(rows))
+    # 05 trust cards: planned -> passed, from the real test run
+    ts = tests["test_status"]
+    tc = ["| Tarjeta | Pieza | Prueba Given/When/Then | Plan | Resultado real |", "|---|---|---|---|---|"]
+    for t in receipt["trusted_pieces"]:
+        for name in t["tests"]:
+            res = ts.get(name)
+            tc.append(f"| {t['id']} | {t['name']} | `{name}` | planned | {'**passed**' if res == 'ok' else ('FAILED' if res else 'no ejecutada')} |")
+    replace_block(os.path.join(d, "05-trust-cards.md"), "trust-cards", "\n".join(tc))
     # 08 mutation
     s = mut["summary"]
     lines = [f"- Mutantes plantados: **{s['mutants_total']}**; muertos (Verus rechaza): **{s['killed']}**; sobrevivientes: **{s['survived']}**; inválidos: **{s['invalid']}**.",

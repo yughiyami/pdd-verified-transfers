@@ -266,7 +266,7 @@ async function viewVerification() {
   const badge = (s) => `<span class="badge ${s === "FORMALLY VERIFIED" ? "formal" : s === "EMPIRICALLY TESTED" ? "empirical" : "failed"}">${s === "FORMALLY VERIFIED" ? "VERIFICADO FORMALMENTE" : s === "EMPIRICALLY TESTED" ? "PROBADO EMPÍRICAMENTE" : "FALLÓ"}</span>`;
   $app.innerHTML = shell("#/verificacion", `
     <section class="cert-head">${SEAL}<div><h1>Recibo de verificación</h1>
-      <p>Qué se demostró con Verus, qué solo se probó con pruebas y qué se asume. Generado a partir de ejecuciones reales el ${fmtDate(Date.parse(r.generated_at))}.</p></div></section>
+      <p>Qué se demostró con Verus, qué solo se probó con pruebas y qué se asume. Generado a partir de ejecuciones reales (${fmtDate(Date.parse(r.generated_at))}).</p></div></section>
     <div class="facts">
       <div class="fact"><b class="num">${r.counts.formally_verified}</b><span>requisitos verificados formalmente</span></div>
       <div class="fact"><b class="num">${r.counts.empirically_tested}</b><span>requisitos probados empíricamente</span></div>
