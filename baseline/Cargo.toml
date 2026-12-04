@@ -1,0 +1,5 @@
+[package]
+name = "baseline"
+version.workspace = true
+edition.workspace = true
+description = "Naive v0 transfer, written the way an AI agent typically writes it without proofs"
