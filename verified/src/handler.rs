@@ -113,7 +113,6 @@ pub fn handle_transfer<E: Env>(
             return Err(HandlerError::Unauthenticated);
         },
     };
-    let ghost su = env.session_user(token@);
     let mut bank = match env.load() {
         Ok(b) => b,
         Err(_) => {
@@ -139,12 +138,11 @@ pub fn handle_transfer<E: Env>(
             return Err(HandlerError::Rejected(TransferError::AccountNotFound));
         },
     };
-    let ghost before = bank@;
     proof {
-        assert(before.accounts[from as int].id == from_id);
-        assert(before.accounts[to as int].id == to_id);
-        assert(before == old(env).committed());
-        assert(su == Some(caller));
+        // Witnesses for the existential in [H03]: the resolved positions.
+        let ghost fi = from as int;
+        let ghost ti = to as int;
+        assert(bank@.accounts[fi].id == from_id && bank@.accounts[ti].id == to_id);
     }
     match transfer(&mut bank, from, to, amount, caller, entry_id, timestamp) {
         Err(e) => {
@@ -155,18 +153,6 @@ pub fn handle_transfer<E: Env>(
     let entry = LedgerEntry { entry_id, from_id, to_id, amount, timestamp };
     match env.persist(&bank) {
         Ok(()) => {
-            proof {
-                assert(bank@.ledger.last() == entry);
-                assert(spec_allowed(
-                    before.accounts,
-                    before.daily_limit,
-                    from,
-                    to,
-                    amount,
-                    caller,
-                ));
-                assert(old(env).session_user(token@) == su);
-            }
             Ok(entry)
         },
         Err(_) => Err(HandlerError::Storage),

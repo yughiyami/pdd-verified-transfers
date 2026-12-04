@@ -91,7 +91,9 @@ pub fn decide_transfer(
     caller: u64,
 ) -> (r: Result<(), TransferError>)
     ensures
+// [DT01] The decision is Ok if and only if every business condition holds.
         r is Ok <==> spec_allowed(accounts@, daily_limit, from, to, amount, caller),
+        // [DT02] A refusal names the first failing condition.
         r is Err ==> Some(r->Err_0) == spec_first_error(
             accounts@,
             daily_limit,
@@ -213,7 +215,6 @@ pub fn transfer(
         }),
 {
     let ghost old_accounts = bank.accounts@;
-    let ghost old_ledger = bank.ledger@;
     match decide_transfer(&bank.accounts, bank.daily_limit, from, to, amount, caller) {
         Err(e) => {
             return Err(e);
@@ -256,7 +257,6 @@ pub fn transfer(
             new_src,
             new_dst,
         );
-        assert(bank.ledger@.take(old_ledger.len() as int) =~= old_ledger);
     }
     Ok(())
 }

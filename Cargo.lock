@@ -88,6 +88,12 @@ dependencies = [
 [[package]]
 name = "baseline"
 version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde_json",
+ "verified",
+ "vstd",
+]
 
 [[package]]
 name = "bit-set"
